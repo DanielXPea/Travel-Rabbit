@@ -1,0 +1,21 @@
+# 差旅兔 Docker构建文件
+FROM reactnativecommunity/react-native-android:latest
+
+WORKDIR /app
+
+# 复制项目文件
+COPY package*.json ./
+RUN npm install
+
+# 复制所有文件
+COPY . .
+
+# 生成Android项目
+RUN npx expo prebuild -p android --clean
+
+# 进入Android目录并构建
+WORKDIR /app/android
+RUN ./gradlew assembleRelease
+
+# 输出APK
+VOLUME ["/app/android/app/build/outputs/apk/release"]

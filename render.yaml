@@ -1,0 +1,31 @@
+# Render.com 部署配置
+# 官网: https://render.com
+
+services:
+  - type: web
+    name: travel-expense-api
+    runtime: docker
+    repo: https://github.com/your-username/travel-expense-app
+    branch: main
+    dockerfilePath: ./server/Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: SUPABASE_URL
+        sync: false  # 在Render控制台手动设置
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true  # 自动生成随机值
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
